@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 # Create a Verification Skill
 
-Generate `.claude/skills/verify-<repo-dir>/` inside the target repo, named after the repo's directory: how to start the system, drive it the way a user does, capture evidence, and which external services and environments it depends on. The reader is the next agent — Claude Code, Codex, Cursor — arriving cold, mid-task, having never seen the project.
+Generate `.agents/skills/verify-<repo-dir>/` inside the target repo (the cross-agent location; step 5 makes Claude Code see it too), named after the repo's directory: how to start the system, drive it the way a user does, capture evidence, and which external services and environments it depends on. The reader is the next agent — Claude Code, Codex, Cursor — arriving cold, mid-task, having never seen the project.
 
 ## Guard
 
-- Run from the target repo's root. If a complete `.claude/skills/verify-*` exists, stop and point to `/maintain-verification-skill`. If one exists that a previous run of this skill left **blocked**, resume it: keep what is valid and finish the missing parts.
-- The skill must be tracked by git: check `git check-ignore -v .claude/skills/verify-<repo-dir>/SKILL.md`, resolving `.claude` first if it is a symlink. If it is ignored, stop and ask the user whether to un-ignore it.
-- Files you may change: the generated skill directory, `AGENTS.md`, and the `@AGENTS.md` import in `CLAUDE.md` (step 5). Verification scaffolding is allowed if Cleanup removes it. Never change product code.
+- Run from the target repo's root. If a complete `.agents/skills/verify-*` exists, stop and point to `/maintain-verification-skill`. If one exists that a previous run of this skill left **blocked**, resume it: keep what is valid and finish the missing parts. A verify skill that is a real directory under `.claude/skills/` (an older layout) counts too: move it to `.agents/skills/` with `git mv`, then go on.
+- The skill must be tracked by git: check `git check-ignore -v .agents/skills/verify-<repo-dir>/SKILL.md` and `git check-ignore -v .claude/skills`. If either is ignored, stop and ask the user whether to un-ignore it.
+- Files you may change: the generated skill directory, `AGENTS.md`, `CLAUDE.md` (the symlink or `@AGENTS.md` import), and the `.claude/skills` link (step 5). Verification scaffolding is allowed if Cleanup removes it. Never change product code.
 - Side effects outside the local environment need the user's go-ahead first: writes to shared or production data, messages to real people, applying infrastructure, and anything that costs money (say what it will cost). Reads and local runs need none.
 
 ## 1. Discover from the Repo
@@ -63,7 +63,7 @@ Follow the generated skill end to end once: Launch, Doctor, drive one mapped fea
 
 ## 5. Point Other Agents at It
 
-Add one line to the repo's `AGENTS.md` (create it if absent) naming `.claude/skills/verify-<repo-dir>/` as where to learn how to run and verify this project, and that new findings about running or verifying it are written back there, not kept in agent memory. If the repo has a `CLAUDE.md` that is a separate file (not a symlink to `AGENTS.md`), make sure it imports `@AGENTS.md`; Claude Code reads `AGENTS.md` on its own only when no `CLAUDE.md` exists.
+Add one line to the repo's `AGENTS.md` (create it if absent) naming `.agents/skills/verify-<repo-dir>/` as where to learn how to run and verify this project, and that new findings about running or verifying it are written back there, not kept in agent memory. Claude Code reads only `CLAUDE.md` and `.claude/skills/`, so link them: no `CLAUDE.md` → create it as a symlink to `AGENTS.md`; a separate `CLAUDE.md` file → make sure it imports `@AGENTS.md`. No `.claude/skills` → create it as a symlink to `../.agents/skills`; a real `.claude/skills/` directory → add `.claude/skills/verify-<repo-dir>` as a symlink to `../../.agents/skills/verify-<repo-dir>`. Check that `.claude/skills/verify-<repo-dir>/SKILL.md` resolves.
 
 ## Output
 

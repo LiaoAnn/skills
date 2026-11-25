@@ -16,4 +16,4 @@ Four projects, last 30 days:
 
 - Make one agent trustworthy before going multi-agent: go deep first, then parallelize.
 - Put evidence and slicing requirements into the skills that actually fire, not into principles that never trigger.
-- Each project owns a verify skill. See the "Project Knowledge Lives in the Project" rule in [CLAUDE.md](../CLAUDE.md).
+- Each project owns a verify skill. See the "Project Knowledge Lives in the Project" rule in [AGENTS.md](../AGENTS.md).

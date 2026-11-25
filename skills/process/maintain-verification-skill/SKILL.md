@@ -10,8 +10,8 @@ A feature map rots the moment the app changes. Day-to-day work writes back what 
 
 ## Guard
 
-- Find the target: the repo's complete `.claude/skills/verify-*/`. Several → ask which. None, or one a `/create-verification-skill` run left blocked → stop and point to `/create-verification-skill`, which resumes it.
-- Edit only the verify skill's own directory (SKILL.md, `features/`, helper scripts it owns). Never change product code: behavior the map describes that the app no longer does is either map drift (fix the map) or a product regression (report it, do not paper over it).
+- Find the target: the repo's complete `.agents/skills/verify-*/`. One that is a real directory under `.claude/skills/` (an older layout) → move it to `.agents/skills/` and link it back as in `/create-verification-skill` step 5, then go on. Several → ask which. None, or one a `/create-verification-skill` run left blocked → stop and point to `/create-verification-skill`, which resumes it.
+- Edit only the verify skill's own directory (SKILL.md, `features/`, helper scripts it owns), plus that move and its links. Never change product code: behavior the map describes that the app no longer does is either map drift (fix the map) or a product regression (report it, do not paper over it).
 
 ## Outcome
 
