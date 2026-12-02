@@ -17,6 +17,7 @@ No lens reports what tooling already enforces (format, lint, types, dead exports
 - **Reads:** changed and added tests, and the code they exercise. Apply [test judgment](../../principles/tdd/test-judgment.md).
 - **Not its job:** whether the implementation itself is correct.
 - **Evidence:** a named mutant — the specific wrong change to production code — and why every current test still passes with it. For a worthless test, the declaration it merely restates.
+- **Running a mutant:** apply it to a copy outside the worktree, or revert it before you report and say so. Never leave production code changed: the worktree is shared with the implementer, and an interrupted run leaves the mutant in place.
 
 ## Design Fit
 
